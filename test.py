@@ -8,10 +8,11 @@ with open("test.txt", "r", encoding="utf-8") as f:
     ok = toprule ()
     if ok:
         accept ("test")
-        print (f'success', end='')
+        actions = parse_get_actions ()
+        for pair in actions:
+            print (pair.name, repr (pair.text))
     else:
         fail ("test")
         print (f'fail', end='')
-    pbuffrepr (": ")
-    print (parse_get_actions ())
+    pbuffrepr ("leftovers: ")
     
