@@ -159,3 +159,7 @@ def parse_either (flist):
 
 def parse_set_input (s):
     buffer.set_input (s)
+
+def parse_get_actions ():
+    return astack.action_list ()
+

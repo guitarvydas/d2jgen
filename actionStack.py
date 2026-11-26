@@ -24,5 +24,5 @@ class ActionStack:
         self.markStack.pop ()
         self.stack.push (Pair (name, textstr))
 
-    def v (self):
+    def action_list (self):
         return self.stack
