@@ -1,23 +1,26 @@
+def test_action (s):
+    print (f'test {s.strip()}')
 def Main_action (s):
-    print (f'Main {s}')
+    print (f'Main {s.strip()}')
 def Array_action (s):
-    print (f'Array {s}')
+    print (f'Array {s.strip()}')
 def Object_action (s):
-    print (f'Object {s}')
+    print (f'Object {s.strip()}')
 def KV_action (s):
-    print (f'KV {s}')
+    print (f'KV {s.strip()}')
 def string_action (s):
-    print (f'string {s}')
+    pass
 def strchar_action (s):
-    print (f'strchar {s}')
+    pass
 def keystring_action (s):
-    print (f'keystring {s}')
+    pass
 def emptyString_action (s):
-    print (f'emptyString {s}')
+    pass
 def number_action (s):
-    print (f'number {s}')
+    pass
 
 mappings = {
+    "test" : test_action,
     "Main" : Main_action,
     "Array" : Array_action,
     "Object" : Object_action,
@@ -31,5 +34,3 @@ mappings = {
 
 def lookup (name):
     return mappings [name]
-
-lookup ("Main") ("hello")

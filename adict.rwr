@@ -1,0 +1,27 @@
+%rewrite action {
+
+Main [ id _lb Rules _rb] = ‛action_dict = {⤷\n«Rules»\n⤶}’
+
+Rules [ _1+] = ‛«_1»’
+
+SyntacticRule [ uppercaseid _eq RuleBody] = ‛"«uppercaseid»" : «uppercaseid»_action,\n"
+LexicalRule [ lowercaseid _eq RuleBody] = ‛"«lowercaseid»" : «lowercaseid»_action,\n"
+RuleBody [Group] = ‛’
+Group [x+] = ‛’
+SequentialItem_plus [x _plus] = ‛’
+SequentialItem_plain [x] = ‛’
+AltGroup_plus [_lp alt+ _rp _plus] = ‛’
+AltGroup_plain [_lp x+ _rp] = ‛’
+AltItem [_orbar group] = ‛’
+ParsingCall [ Pred] = ‛’
+Pred_neg [_not matchAtom] = ‛’
+Pred_plain [matchAtom] = ‛’
+matchAtom_string [dqstring] =‛’
+matchAtom_single [id] =‛’
+dqstring [dq sqchar+ dq2] = ‛’
+sqchar_escdq [_bslash dq] = ‛’
+sqchar_any [any] = ‛’
+id [id] = ‛’
+uppercaseid [upper alnum*] = ‛’
+lowercaseid [lower alnum*] = ‛’
+}

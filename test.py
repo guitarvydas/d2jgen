@@ -6,14 +6,14 @@ with open("test.txt", "r", encoding="utf-8") as f:
     stest = f.read()
     parse_set_input (stest)
     begin ("test")
-    ok = toprule ()
+    ok = Main ()
     if ok:
         accept ("test")
-        actions = parse_get_actions ()
-        for pair in actions:
-            print (pair.name, repr (pair.text))
+        for pair in  parse_get_actions ():
+            f = actions.lookup (pair.name)
+            f (pair.text)
     else:
         fail ("test")
-        print (f'fail', end='')
+        print (f'fail')
     pbuffrepr ("leftovers: ")
     
