@@ -1,9 +1,11 @@
-from stack import *
+from dataclasses import dataclass
 
+from stack import Stack
+
+@dataclass
 class Pair:
-    def __init__ (self, name, text):
-        self.name = name
-        self.text = text
+    name: str
+    text: str
 
 class ActionStack:
     def __init__ (self):
@@ -11,16 +13,14 @@ class ActionStack:
         self.markStack = Stack ()
 
     def mark (self):
-        # snapshot the head of the list, not the Stack object
-        self.markStack.push (self.stack.top ())
+        self.markStack.push (self.stack.snapshot ())
 
     def rewind (self):
         # reset stack to last mark
-        self.stack.list = self.markStack.top ()
-        self.markStack.pop ()
+        self.stack.restore (self.markStack.pop ())
 
     def accept (self, name, textstr):
-        # drop mark, leave sp
+        # drop mark, keep what was pushed since it
         self.markStack.pop ()
         self.stack.push (Pair (name, textstr))
 

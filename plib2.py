@@ -1,23 +1,26 @@
-import sys
+import actionStack
+from stack import Stack
 
 ## builtins
 debugprogress = False
 debugtrace = False
 
+WHITESPACE = (" ", ",", "\n", "\t")
+
 def declare (bool):
     return bool
 
-class StringBuffer ():
+class StringBuffer:
     def __init__ (self):
-        self.buff = ""
-        self.bx = 0
-        self.marks = []
+        self.set_input ("")
     def set_input (self, s):
         self.buff = s
+        self.bx = 0
+        self.marks = Stack ()
     def push_mark (self):
-        self.marks.append (self.bx)
+        self.marks.push (self.bx)
     def pop_mark (self):
-        self.marks.pop ()
+        return self.marks.pop ()
     def rewind (self):
         self.bx = self.marks.pop ()
     def accept_char (self):
@@ -25,26 +28,22 @@ class StringBuffer ():
     def empty (self):
         return self.bx >= len (self.buff)
     def is_space (self):
-        if self.empty ():
-            return False
-        elif self.buff [self.bx] == " " or self.buff [self.bx] == "," or self.buff [self.bx] == "\n" or self.buff [self.bx] == "\t" :
-            return True
+        return not self.empty () and self.buff [self.bx] in WHITESPACE
     def look (self):
         if self.empty ():
             raise Exception ('look called on empty input buffer')
-        else:
-            return self.buff [self.bx]
+        return self.buff [self.bx]
     def buffrepr (self):
-        return f"<{self.bx}>{self.buff[self.bx:10].replace('\n', '⤶').replace(' ', '␣').replace('\t', '⇢')}"
+        text = self.buff [self.bx : self.bx + 10]
+        text = text.replace ('\n', '⤶').replace (' ', '␣').replace ('\t', '⇢')
+        return f"<{self.bx}>{text}"
     def parse_char (self, c):
-        if self.empty ():
-            return False
-        if c == self.buff [self.bx]:
+        if not self.empty () and c == self.buff [self.bx]:
             self.accept_char ()
             return True
         return False
 
-class Indentation ():
+class Indentation:
     def __init__ (self):
         self.indent = 0
         self.prefix = ''
@@ -56,27 +55,18 @@ class Indentation ():
         if debugprogress or debugtrace:
             print (" " * self.indent, end="")
             print (self.prefix, end="")
-        pass
 
-    
 buffer = StringBuffer ()
 indent = Indentation ()
-
-import actionStack
 astack = actionStack.ActionStack ()
 
 def parse_debug_prefix (s):
-    global indent
     indent.prefix = s
 
 def pbuffrepr (s):
-    global buffer
     print (f'{s}{buffer.buffrepr()}')
-    
+
 def fail (s):
-    global buffer
-    global indent
-    global astack
     indent.out ()
     indent.pr ()
     if debugprogress:
@@ -88,9 +78,6 @@ def fail (s):
     return False
 
 def begin (s):
-    global buffer
-    global indent
-    global astack
     indent.pr ()
     indent.ind ()
     if debugprogress:
@@ -101,20 +88,16 @@ def begin (s):
     astack.mark ()
 
 def accept (rulename):
-    global buffer
-    global indent
-    global astack
     indent.out ()
     indent.pr ()
     prev = buffer.pop_mark ()
-    print (f'astack={astack}', file=sys.stderr)
-    astack.accept (rulename, buffer.buff [prev : buffer.bx] ) 
+    text = buffer.buff [prev : buffer.bx]
+    astack.accept (rulename, text)
     if debugprogress or debugtrace:
-        print (f'accept {rulename} {buffer.buff [prev : buffer.bx]}')
+        print (f'accept {rulename} {text}')
     return True
 
 def debug (name, s):
-    global buffer
     indent.pr ()
     indent.ind ()
     if debugprogress:
@@ -123,86 +106,56 @@ def debug (name, s):
         print (f'{name} {s}')
 
 def parse_string (s):
-    global buffer
-    i = 0
-    #debug ("parse_string", s)
-    while i < len (s):
-        if buffer.parse_char (s [i]):
-            i += 1
-            continue
-        else:
-            return False
-    return True
+    # all or nothing: consume s only if the whole of it matches
+    if buffer.buff.startswith (s, buffer.bx):
+        buffer.bx += len (s)
+        return True
+    return False
 
 def any ():
-    global buffer
-    #debug ("any", "_")
     if buffer.empty ():
         return False
-    else:
-        buffer.accept_char ()
-        return True
-    
-def parse_upto (c):
-    global buffer
-    while True:
-        if buffer.empty ():
-            return False
-        else:
-            if c == buffer.look ():
-                break
-            else:
-                buffer.accept_char ()
+    buffer.accept_char ()
     return True
 
+def parse_upto (c):
+    while not buffer.empty ():
+        if c == buffer.look ():
+            return True
+        buffer.accept_char ()
+    return False
+
 def parse_range (first, last):
-    global buffer
-    if buffer.look () >= first and buffer.look () <= last:
+    if not buffer.empty () and first <= buffer.look () <= last:
         buffer.accept_char ()
         return True
-    else:
-        return False
+    return False
 
 def parse_ignoring (f):
-    global buffer
-    #debug ("ignore", "")
-    while (buffer.is_space ()):
+    while buffer.is_space ():
         buffer.accept_char ()
     r = f ()
-    while (buffer.is_space ()):
+    while buffer.is_space ():
         buffer.accept_char ()
     return r
 
 def parse_one_or_more (f):
     parse_debug_prefix ('+')
-    if f ():
-        while True:
-            if f ():
-                continue
-            else:
-                parse_debug_prefix ('')
-                return True
-    else:
-        parse_debug_prefix ('')
-        return False
-    
+    matched = f ()
+    if matched:
+        while f ():
+            pass
+    parse_debug_prefix ('')
+    return matched
+
 def parse_either (flist):
     parse_debug_prefix ('|')
-    while True:
-        f = flist [0]
+    for f in flist:
         if f ():
             parse_debug_prefix ('')
             return True
-        elif flist:
-            if len (flist) > 1:
-                flist = flist [1:]
-            else:
-                parse_debug_prefix ('')
-                return False
-        else:
-            parse_debug_prefix ('')
-            return False
-    raise Exception ("internal error: should not have reached this point")
+    parse_debug_prefix ('')
+    return False
 
 def parse_set_input (s):
     buffer.set_input (s)
