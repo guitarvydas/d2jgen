@@ -1,3 +1,5 @@
+import sys
+
 ## builtins
 debugprogress = False
 debugtrace = False
@@ -60,6 +62,9 @@ class Indentation ():
 buffer = StringBuffer ()
 indent = Indentation ()
 
+import actionStack
+astack = actionStack.ActionStack ()
+
 def parse_debug_prefix (s):
     global indent
     indent.prefix = s
@@ -71,6 +76,7 @@ def pbuffrepr (s):
 def fail (s):
     global buffer
     global indent
+    global astack
     indent.out ()
     indent.pr ()
     if debugprogress:
@@ -78,11 +84,13 @@ def fail (s):
     elif debugtrace:
         print (f'fail {s}')
     buffer.rewind ()
+    astack.rewind ()
     return False
 
 def begin (s):
     global buffer
     global indent
+    global astack
     indent.pr ()
     indent.ind ()
     if debugprogress:
@@ -90,15 +98,19 @@ def begin (s):
     elif debugtrace:
         print (f'begin {s}')
     buffer.push_mark ()
+    astack.mark ()
 
-def accept (s):
+def accept (rulename):
     global buffer
     global indent
+    global astack
     indent.out ()
     indent.pr ()
     prev = buffer.pop_mark ()
+    print (f'astack={astack}', file=sys.stderr)
+    astack.accept (rulename, buffer.buff [prev : buffer.bx] ) 
     if debugprogress or debugtrace:
-        print (f'accept {s}')
+        print (f'accept {rulename} {buffer.buff [prev : buffer.bx]}')
     return True
 
 def debug (name, s):
