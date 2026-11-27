@@ -201,6 +201,7 @@
   },
   "active": "c769a219810c4f52",
   "lastOpenFiles": [
+    "doc/d2jgen-tool-internals-overview-two phase workflow.drawio.svg",
     "temp.nanodsl.26173.mjs",
     "temp.grammar",
     "temp.nanodsl.16411.mjs",
@@ -211,7 +212,6 @@
     "temp.nanodsl.21820.mjs",
     "temp.nanodsl.16968.mjs",
     "temp.nanodsl.31060.mjs",
-    "temp.nanodsl.18030.mjs",
     "kernel/temp/script.md",
     "kernel/dlisp.md",
     "kernel/dict.md",

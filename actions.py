@@ -1,5 +1,5 @@
-def test_action (s):
-    print (f'test {s.strip()}')
+def top_action (s):
+    pass
 def Main_action (s):
     print (f'Main {s.strip()}')
 def Array_action (s):
@@ -19,8 +19,9 @@ def emptyString_action (s):
 def number_action (s):
     pass
 
-mappings = {
-    "test" : test_action,
+
+action_dict = {
+    "top" : top_action,
     "Main" : Main_action,
     "Array" : Array_action,
     "Object" : Object_action,
@@ -29,8 +30,10 @@ mappings = {
     "strchar" : strchar_action,
     "keystring" : keystring_action,
     "emptyString" : emptyString_action,
-    "number" : number_action
-    }
+    "number" : number_action,
+}
+
+
 
 def lookup (name):
-    return mappings [name]
+    return action_dict [name]

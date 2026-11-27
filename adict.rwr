@@ -1,11 +1,11 @@
 %rewrite action {
 
-Main [ id _lb Rules _rb] = ‛action_dict = {⤷\n«Rules»\n⤶}’
+Main [ id _lb Rules _rb] = ‛action_dict = {⤷\n"top" : top_action,«Rules»⤶\n}’
 
 Rules [ _1+] = ‛«_1»’
 
-SyntacticRule [ uppercaseid _eq RuleBody] = ‛"«uppercaseid»" : «uppercaseid»_action,\n"
-LexicalRule [ lowercaseid _eq RuleBody] = ‛"«lowercaseid»" : «lowercaseid»_action,\n"
+SyntacticRule [ id _eq RuleBody] = ‛\n"«id»" : «id»_action,’
+LexicalRule [ id _eq RuleBody] = ‛\n"«id»" : «id»_action,’
 RuleBody [Group] = ‛’
 Group [x+] = ‛’
 SequentialItem_plus [x _plus] = ‛’
@@ -22,6 +22,6 @@ dqstring [dq sqchar+ dq2] = ‛’
 sqchar_escdq [_bslash dq] = ‛’
 sqchar_any [any] = ‛’
 id [id] = ‛’
-uppercaseid [upper alnum*] = ‛’
-lowercaseid [lower alnum*] = ‛’
+uppercaseid [upper alnum*] = ‛«upper»«alnum»’
+lowercaseid [lower alnum*] = ‛«lower»«alnum»’
 }
