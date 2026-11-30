@@ -9,15 +9,17 @@ def Object_action (s):
 def KV_action (s):
     print (f'KV {s.strip()}')
 def string_action (s):
-    pass
+    stack_push ("str", s)
 def strchar_action (s):
     pass
 def keystring_action (s):
-    pass
+    id = lookup_interned_string (s)
+    stack_pop ()
+    stack_push ("interned_string", s)
 def emptyString_action (s):
-    pass
+    stack_push ("str", "")
 def number_action (s):
-    pass
+    stack_push ("int", int (s))
 
 include(`adict.py')
 

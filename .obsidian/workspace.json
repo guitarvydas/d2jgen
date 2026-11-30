@@ -201,6 +201,7 @@
   },
   "active": "c769a219810c4f52",
   "lastOpenFiles": [
+    "#actions.py.m4#",
     "#junk.json#",
     "junk.json~",
     "junk.json",
@@ -211,7 +212,6 @@
     "mock/verbose_mock.py",
     "mock/testmock.py",
     "mock/mockup.txt",
-    "mock/mock.py",
     "doc/d2jgen-tool-internals-overview-two phase workflow.drawio.svg",
     "kernel/temp/script.md",
     "kernel/dlisp.md",
