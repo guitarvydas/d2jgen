@@ -8,6 +8,7 @@ action_dict = {
     "string" : string_action,
     "strchar" : strchar_action,
     "keystring" : keystring_action,
+    "valuestring" : valuestring_action,
     "emptyString" : emptyString_action,
     "number" : number_action,
 }
