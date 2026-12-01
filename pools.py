@@ -86,7 +86,7 @@ class Sptr:
             c.value = spaces.strspace.insert (val)
         elif kind == "InternedStr":
             c.value = spaces.internedstrspace.insert (val)
-        elif kind == "int":
+        elif kind == "Int":
             c.value = val
         else:
             raise Exception (f"internal error in Sptr ({kind}, {val}, {next})")
