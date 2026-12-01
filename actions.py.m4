@@ -41,5 +41,7 @@ def lookup (name):
     return action_dict [name]
 
 def actions_debug ():
+    print ()
     pools_debug ()
-    
+    print ()
+    print (dstack)

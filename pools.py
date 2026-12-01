@@ -69,28 +69,30 @@ class Cell:
 class Sptr:
     def __init__ (self, kind, val, next):
         global spaces
-        c = Cell (None, None, None)
-        c.kind = kind
-        c.next = next
+        self.c = Cell (None, None, None)
+        self.c.kind = kind
+        self.c.next = next
         if kind == "Array":
-            c.value = spaces.arrayspace.insert (val)
+            self.c.value = spaces.arrayspace.insert (val)
         elif kind == "Object":
-            c.value = spaces.objectspace.insert (val)
+            self.c.value = spaces.objectspace.insert (val)
         elif kind == "ObjectItem":
-            c.value = spaces.objectitemspace.insert (val)
+            self.c.value = spaces.objectitemspace.insert (val)
         elif kind == "KV":
-            c.value = spaces.kvspace.insert (val)
+            self.c.value = spaces.kvspace.insert (val)
         elif kind == "Key":
-            c.value = spaces.keyspace.insert (val)
+            self.c.value = spaces.keyspace.insert (val)
         elif kind == "Str":
-            c.value = spaces.strspace.insert (val)
+            self.c.value = spaces.strspace.insert (val)
         elif kind == "InternedStr":
-            c.value = spaces.internedstrspace.insert (val)
+            self.c.value = spaces.internedstrspace.insert (val)
         elif kind == "Int":
-            c.value = val
+            self.c.value = val
         else:
             raise Exception (f"internal error in Sptr ({kind}, {val}, {next})")
 
+    def __repr__ (self):
+        return f'{self.c.kind}'
 
 def pools_debug ():
     global spaces
