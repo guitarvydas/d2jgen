@@ -15,6 +15,12 @@ class GenericSpace:
     def getnext (self, i):
         return self.list [i].next ()
 
+    def len (self):
+        return len (self.list)
+
+    def debug (self):
+        print (f'{type(self).__name__}: {self.len ()} {self.list}')
+
 class ArraySpace (GenericSpace):
     pass
 class ObjectSpace (GenericSpace):
@@ -27,6 +33,8 @@ class KeySpace (GenericSpace):
     pass
 class StrSpace (GenericSpace):
     pass
+class InternedStrSpace (GenericSpace):
+    pass
 
 class Spaces:
     def __init__ (self):
@@ -36,7 +44,18 @@ class Spaces:
         self.kvspace = KVSpace ()
         self.keyspace = KeySpace ()
         self.strspace = StrSpace ()
+        self.internedstrspace = InternedStrSpace ()
         # ints are immediate, so no space required
+
+    def debug (self):
+        print ("*spaces*")
+        self.arrayspace.debug ()
+        self.objectspace.debug ()
+        self.objectitemspace.debug ()
+        self.kvspace.debug ()
+        self.keyspace.debug ()
+        self.strspace.debug ()
+        self.internedstrspace.debug ()
         
 
 spaces = Spaces ()
@@ -65,9 +84,14 @@ class Sptr:
             c.value = spaces.keyspace.insert (val)
         elif kind == "Str":
             c.value = spaces.strspace.insert (val)
+        elif kind == "InternedStr":
+            c.value = spaces.internedstrspace.insert (val)
         elif kind == "int":
             c.value = val
         else:
             raise Exception (f"internal error in Sptr ({kind}, {val}, {next})")
 
 
+def pools_debug ():
+    global spaces
+    spaces.debug ()

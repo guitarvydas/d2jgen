@@ -12,19 +12,16 @@ def Object_action (s):
     print (f'Object {s.strip()}')
 def KV_action (s):
     print (f'KV {s.strip()}')
-def string_action (s):
-    global dstack
-    dstack.push (s)
+def string_action (_):
+    pass
 def strchar_action (s):
     pass
-def keystring_action (_):
+def keystring_action (s):
     global dstack
-    s = dstack.pop ()
     sptr = Sptr ("Key", s, None)
     dstack.push (sptr)
-def valuestring_action (_):
+def valuestring_action (s):
     global dstack
-    s = dstack.pop ()
     sptr = Sptr ("Str", s, None)
     dstack.push (sptr)
 def emptyString_action (_):
@@ -57,3 +54,7 @@ action_dict = {
 
 def lookup (name):
     return action_dict [name]
+
+def actions_debug ():
+    pools_debug ()
+    
