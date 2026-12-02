@@ -28,10 +28,12 @@
 output=/dev/stdout
 sed -E 's/,//g' <"kernel.drawio.json.txt" >"test.kernel.drawio.json.txt"
 rm -f d2jgen.py
-./pbp/t2t "${TARGET}" <"d2j.ohm" | ./pbp/indent | python nonblank.py | tee d2jgen.py >$output
+#
+./pbp/t2t lbrb <d2j.ohm >d2jtemp.ohm
+./pbp/t2t "${TARGET}" <"d2jtemp.ohm" | ./pbp/indent | python nonblank.py | tee d2jgen.py >$output
 
 # transmogrify action table
-./pbp/t2t "${TARGET}" "adict" <"d2j.ohm" | ./pbp/indent | tee adict.py
+./pbp/t2t "${TARGET}" "adict" <"d2jtemp.ohm" | ./pbp/indent | tee adict.py
 m4 <actions.py.m4 >actions.py
 
 ############################

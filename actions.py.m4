@@ -34,6 +34,15 @@ def number_action (s):
     pptr = ImmediateInt (int (s))
     dstack.push (pptr)
 
+def olb_action (_):
+    dstack.push ("{")
+def orb_action (_):
+    dstack.push ("}")
+def alb_action (_):
+    dstack.push ("[")
+def arb_action (_):
+    dstack.push ("]")
+
 
 include(`adict.py')
 

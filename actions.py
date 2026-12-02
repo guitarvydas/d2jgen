@@ -34,6 +34,15 @@ def number_action (s):
     pptr = ImmediateInt (int (s))
     dstack.push (pptr)
 
+def olb_action (_):
+    dstack.push ("{")
+def orb_action (_):
+    dstack.push ("}")
+def alb_action (_):
+    dstack.push ("[")
+def arb_action (_):
+    dstack.push ("]")
+
 
 
 action_dict = {
@@ -48,6 +57,10 @@ action_dict = {
     "valuestring" : valuestring_action,
     "emptyString" : emptyString_action,
     "number" : number_action,
+    "olb" : olb_action,
+    "orb" : orb_action,
+    "alb" : alb_action,
+    "arb" : arb_action,
 }
 
 

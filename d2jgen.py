@@ -22,7 +22,7 @@ def Array ():
     bp_4 = declare (False)
     v3 = declare (None)
     if not bp_4:
-        v3 = parse_ignoring (lambda : parse_string ("["))
+        v3 = parse_ignoring (lambda :  alb ())
         bp_4 = not v3
     if not bp_4:
         bp_6 = declare (False)
@@ -69,7 +69,7 @@ def Array ():
                 bp_6 = v5
         bp_4 = not v3
     if not bp_4:
-        v3 = parse_ignoring (lambda : parse_string ("]"))
+        v3 = parse_ignoring (lambda :  arb ())
         bp_4 = not v3
     v2 = v3
     bp_syn1 = v3
@@ -84,7 +84,7 @@ def Object ():
     bp_4 = declare (False)
     v3 = declare (None)
     if not bp_4:
-        v3 = parse_ignoring (lambda : parse_string ("{"))
+        v3 = parse_ignoring (lambda :  olb ())
         bp_4 = not v3
     if not bp_4:
         v3 = parse_ignoring (lambda :  KV ())
@@ -93,7 +93,7 @@ def Object ():
         bp_4 = False
         v3 = parse_ignoring (lambda :  KV ())
     if not bp_4:
-        v3 = parse_ignoring (lambda : parse_string ("}"))
+        v3 = parse_ignoring (lambda :  orb ())
         bp_4 = not v3
     v2 = v3
     bp_syn1 = v3
@@ -460,3 +460,63 @@ def number ():
         return accept ("number")
     else:
         return fail ("number")
+def olb ():
+    begin ("olb")
+    bp_lex1=declare(False)
+    v2=declare(False)
+    bp_4 = declare (False)
+    v3 = declare (None)
+    if not bp_4:
+        v3 = parse_string ("{")
+        bp_4 = not v3
+    v2 = v3
+    bp_lex1 = v3
+    if v2:
+        return accept ("olb")
+    else:
+        return fail ("olb")
+def orb ():
+    begin ("orb")
+    bp_lex1=declare(False)
+    v2=declare(False)
+    bp_4 = declare (False)
+    v3 = declare (None)
+    if not bp_4:
+        v3 = parse_string ("}")
+        bp_4 = not v3
+    v2 = v3
+    bp_lex1 = v3
+    if v2:
+        return accept ("orb")
+    else:
+        return fail ("orb")
+def alb ():
+    begin ("alb")
+    bp_lex1=declare(False)
+    v2=declare(False)
+    bp_4 = declare (False)
+    v3 = declare (None)
+    if not bp_4:
+        v3 = parse_string ("[")
+        bp_4 = not v3
+    v2 = v3
+    bp_lex1 = v3
+    if v2:
+        return accept ("alb")
+    else:
+        return fail ("alb")
+def arb ():
+    begin ("arb")
+    bp_lex1=declare(False)
+    v2=declare(False)
+    bp_4 = declare (False)
+    v3 = declare (None)
+    if not bp_4:
+        v3 = parse_string ("]")
+        bp_4 = not v3
+    v2 = v3
+    bp_lex1 = v3
+    if v2:
+        return accept ("arb")
+    else:
+        return fail ("arb")

@@ -11,5 +11,9 @@ action_dict = {
     "valuestring" : valuestring_action,
     "emptyString" : emptyString_action,
     "number" : number_action,
+    "olb" : olb_action,
+    "orb" : orb_action,
+    "alb" : alb_action,
+    "arb" : arb_action,
 }
 
