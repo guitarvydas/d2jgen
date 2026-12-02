@@ -1,7 +1,8 @@
 from __future__ import annotations
 from dataclasses import dataclass
+import sys
 
-verbose = True
+verbose = False
 
 @dataclass
 class Cell:
@@ -114,9 +115,10 @@ class ObjectitemPtr (PoolPtr):
         super ().__init__ (pool, pool.insert (kvPtr))
 
 class KvPtr (PoolPtr):
-    def __init__ (self, valPtrOrInt):
+    def __init__ (self, key, valPtrOrInt):
         pool = pools.kvpool
-        super ().__init__ (pool, pool.insert (valPtrOrInt))
+        c = Cell ("KV", key, valPtrOrInt)
+        super ().__init__ (pool, pool.insert (c))
 
 class ImmediateInt (PoolPtr):
     def __init__ (self, n):
