@@ -72,7 +72,10 @@ class PoolPtr:
     def __hash__ (self):
         return hash ((id (self.pool), self.i))
     def __repr__ (self):
-        return f'{type (self).__name__}({self.i})'
+        name = type (self).__name__
+        if "Ptr" in name:
+            return f'{name.replace ("Ptr", "")}[{self.i}]'
+        return f'{name}({self.i})'
 
 class KeyPtr (PoolPtr):
     def __init__ (self, keystring):
