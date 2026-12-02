@@ -18,21 +18,21 @@ def strchar_action (s):
     pass
 def keystring_action (s):
     global dstack
-    sptr = Sptr ("Key", s, None)
-    dstack.push (sptr)
+    pptr = KeyPtr (s)
+    dstack.push (pptr)
 def valuestring_action (s):
     global dstack
-    sptr = Sptr ("Str", s, None)
-    dstack.push (sptr)
+    pptr = StrPtr (s)
+    dstack.push (pptr)
 def emptyString_action (_):
     global dstack
     dstack.pop ()
-    sptr = Sptr ("InternedStr", "", None)
-    dstack.push (sptr)
+    pptr = InternedStrPtr ("")
+    dstack.push (pptr)
 def number_action (s):
     global dstack
-    sptr = Sptr ("Int", int (s), None)
-    dstack.push (sptr)
+    pptr = ImmediateInt (int (s))
+    dstack.push (pptr)
 
 
 
@@ -57,6 +57,6 @@ def lookup (name):
 
 def actions_debug ():
     print ()
-    pools_debug ()
+    pools.debug ()
     print ()
     print (dstack)

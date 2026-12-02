@@ -1,99 +1,115 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
-class GenericSpace:
-    def __init__ (self):
-        self.list = []
-
-    def insert (self, val):
-        self.list.append (val)
-        return len (self.list) - 1
-
-    def getvalue (self, i):
-        return self.list [i].value ()
-
-    def getnext (self, i):
-        return self.list [i].next ()
-
-    def len (self):
-        return len (self.list)
-
-    def debug (self):
-        print (f'{type(self).__name__}: {self.len ()} {self.list}')
-
-class ArraySpace (GenericSpace):
-    pass
-class ObjectSpace (GenericSpace):
-    pass
-class ObjectItemSpace (GenericSpace):
-    pass
-class KVSpace (GenericSpace):
-    pass
-class KeySpace (GenericSpace):
-    pass
-class StrSpace (GenericSpace):
-    pass
-class InternedStrSpace (GenericSpace):
-    pass
-
-class Spaces:
-    def __init__ (self):
-        self.arrayspace = ArraySpace ()
-        self.objectspace = ObjectSpace ()
-        self.objectitemspace = ObjectItemSpace ()
-        self.kvspace = KVSpace ()
-        self.keyspace = KeySpace ()
-        self.strspace = StrSpace ()
-        self.internedstrspace = InternedStrSpace ()
-        # ints are immediate, so no space required
-
-    def debug (self):
-        print ("*spaces*")
-        self.arrayspace.debug ()
-        self.objectspace.debug ()
-        self.objectitemspace.debug ()
-        self.kvspace.debug ()
-        self.keyspace.debug ()
-        self.strspace.debug ()
-        self.internedstrspace.debug ()
-        
-
-spaces = Spaces ()
-
 @dataclass
 class Cell:
     kind: str
-    value: Cell | str | int | None
-    next: Cell | None
+    value: PoolPtr | int | None
+    next: PoolPtr | None
 
-class Sptr:
-    def __init__ (self, kind, val, next):
-        global spaces
-        self.c = Cell (None, None, None)
-        self.c.kind = kind
-        self.c.next = next
-        if kind == "Array":
-            self.c.value = spaces.arrayspace.insert (val)
-        elif kind == "Object":
-            self.c.value = spaces.objectspace.insert (val)
-        elif kind == "ObjectItem":
-            self.c.value = spaces.objectitemspace.insert (val)
-        elif kind == "KV":
-            self.c.value = spaces.kvspace.insert (val)
-        elif kind == "Key":
-            self.c.value = spaces.keyspace.insert (val)
-        elif kind == "Str":
-            self.c.value = spaces.strspace.insert (val)
-        elif kind == "InternedStr":
-            self.c.value = spaces.internedstrspace.insert (val)
-        elif kind == "Int":
-            self.c.value = val
-        else:
-            raise Exception (f"internal error in Sptr ({kind}, {val}, {next})")
+class BasicPool:
+    def __init__ (self):
+        self.pool = []
+    def insert (self, item):
+        self.pool.append (item)
+        return len (self.pool) - 1
+    def get (self, i):
+        return self.pool [i]
+    def __len__ (self):
+        return len (self.pool)
+    def debug (self):
+        print (f'{type (self).__name__}: {len (self)} {self.pool}')
 
+class BasicCellPool (BasicPool):
+    pass
+
+class BasicStringPool (BasicPool):
+    def __init__ (self):
+        super ().__init__ ()
+        self.index = {}
+    def intern (self, s):
+        if s not in self.index:
+            self.index [s] = self.insert (s)
+        return self.index [s]
+
+class ArrayPool (BasicCellPool): pass
+class ObjectPool (BasicCellPool): pass
+class ObjectItemPool (BasicCellPool): pass
+class KVPool (BasicCellPool): pass
+class KeyPool (BasicStringPool): pass
+class StrPool (BasicStringPool): pass
+class InternedStrPool (BasicStringPool): pass
+
+class Pools:
+    def __init__ (self):
+        self.arraypool = ArrayPool ()
+        self.objectpool = ObjectPool ()
+        self.objectitempool = ObjectItemPool ()
+        self.kvpool = KVPool ()
+        self.keypool = KeyPool ()
+        self.strpool = StrPool ()
+        self.internedstrpool = InternedStrPool ()
+        # ints are immediate, so no pool required
+
+    def debug (self):
+        print ("*pools*")
+        for p in (self.arraypool, self.objectpool, self.objectitempool,
+                  self.kvpool, self.keypool, self.strpool,
+                  self.internedstrpool):
+            p.debug ()
+
+pools = Pools ()
+
+class PoolPtr:
+    def __init__ (self, pool, i):
+        self.pool = pool
+        self.i = i
+    def get (self):
+        return self.pool.get (self.i)
+    def __eq__ (self, other):
+        return (isinstance (other, PoolPtr)
+                and self.pool is other.pool and self.i == other.i)
+    def __hash__ (self):
+        return hash ((id (self.pool), self.i))
     def __repr__ (self):
-        return f'{self.c.kind}'
+        return f'{type (self).__name__}({self.i})'
 
-def pools_debug ():
-    global spaces
-    spaces.debug ()
+class KeyPtr (PoolPtr):
+    def __init__ (self, keystring):
+        pool = pools.keypool
+        super ().__init__ (pool, pool.intern (keystring))
+
+class StrPtr (PoolPtr):
+    def __init__ (self, strng):
+        pool = pools.strpool
+        super ().__init__ (pool, pool.insert (strng))
+        
+class InternedStrPtr (PoolPtr):
+    def __init__ (self, strng):
+        pool = pools.internedstrpool
+        super ().__init__ (pool, pool.intern (strng))
+
+class ArrayPtr (PoolPtr):
+    def __init__ (self, kvOrObjectPtr):
+        pool = pools.arraypool
+        super ().__init__ (pool, pool.insert (kvOrObjectPtr))
+
+class ObjectPtr (PoolPtr):
+    def __init__ (self, itemPtr):
+        pool = pools.objectpool
+        super ().__init__ (pool, pool.insert (itemPtr))
+
+class ObjectitemPtr (PoolPtr):
+    def __init__ (self, kvPtr):
+        pool = pools.objectitempool
+        super ().__init__ (pool, pool.insert (kvPtr))
+
+class KvPtr (PoolPtr):
+    def __init__ (self, valPtrOrInt):
+        pool = pools.kvpool
+        super ().__init__ (pool, pool.insert (valPtrOrInt))
+
+class ImmediateInt (PoolPtr):
+    def __init__ (self, n):
+        super ().__init__ (None, n)
+
