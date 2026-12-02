@@ -1,0 +1,10 @@
+lbrb {
+  grammar = idchar+ "{" chars+ "}" spaces
+  chars =
+    | "\"{\"" -- olb
+    | "\"}\"" -- orb
+    | "\"[\"" -- alb
+    | "\"]\"" -- arb
+    | ~"}" any -- other
+  idchar = ~"{" any
+}

@@ -1,0 +1,15 @@
+%rewrite lbrb {
+  grammar [cs+ lb cs2+ rb ws] =
+‛«cs»«lb»«cs2»
+olb = "{"
+orb = "}"
+alb = "["
+arb = "]"
+«rb»«ws»’
+  chars_olb [x] = ‛olb’
+  chars_orb [x] = ‛orb’
+  chars_alb [x] = ‛alb’
+  chars_arb [x] = ‛arb’
+  chars_other [c] = ‛«c»’
+  idchar [c] = ‛«c»’
+}
