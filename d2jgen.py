@@ -138,7 +138,7 @@ def KV ():
             bp_12 = declare (False)
             v11 = declare (None)
             if not bp_12:
-                v11 = parse_ignoring (lambda :  string ())
+                v11 = parse_ignoring (lambda :  valuestring ())
                 bp_12 = not v11
             v5 = v11
             bp_6 = v11
@@ -227,6 +227,21 @@ def keystring ():
         return accept ("keystring")
     else:
         return fail ("keystring")
+def valuestring ():
+    begin ("valuestring")
+    bp_lex1=declare(False)
+    v2=declare(False)
+    bp_4 = declare (False)
+    v3 = declare (None)
+    if not bp_4:
+        v3 =  string ()
+        bp_4 = not v3
+    v2 = v3
+    bp_lex1 = v3
+    if v2:
+        return accept ("valuestring")
+    else:
+        return fail ("valuestring")
 def emptyString ():
     begin ("emptyString")
     bp_lex1=declare(False)
