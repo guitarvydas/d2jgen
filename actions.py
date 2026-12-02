@@ -72,4 +72,4 @@ def actions_debug ():
     print ()
     pools.debug ()
     print ()
-    print (dstack)
+    print (list (dstack))
