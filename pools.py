@@ -1,6 +1,8 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
+verbose = True
+
 @dataclass
 class Cell:
     kind: str
@@ -74,8 +76,12 @@ class PoolPtr:
     def __repr__ (self):
         name = type (self).__name__
         if "Ptr" in name:
-            return f'{name.replace ("Ptr", "")}[{self.i}]'
-        return f'{name}({self.i})'
+            if verbose:
+                return f'{name.replace ("Ptr", "")}[{self.i}]({self.get ()})'
+            else:
+                return f'{name.replace ("Ptr", "")}[{self.i}]'
+        else:
+            return f'{self.i}'
 
 class KeyPtr (PoolPtr):
     def __init__ (self, keystring):
