@@ -2,7 +2,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import sys
 
-verbose = False
+verbose = True
 
 @dataclass
 class Cell:

@@ -17,20 +17,16 @@ def string_action (_):
 def strchar_action (s):
     pass
 def keystring_action (s):
-    global dstack
     pptr = KeyPtr (s)
     dstack.push (pptr)
 def valuestring_action (s):
-    global dstack
     pptr = StrPtr (s)
     dstack.push (pptr)
 def emptyString_action (_):
-    global dstack
     dstack.pop ()
     pptr = InternedStrPtr ("")
     dstack.push (pptr)
 def number_action (s):
-    global dstack
     pptr = ImmediateInt (int (s))
     dstack.push (pptr)
 
