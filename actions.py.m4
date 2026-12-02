@@ -10,8 +10,11 @@ def Array_action (s):
     print (f'Array {s.strip()}')
 def Object_action (s):
     print (f'Object {s.strip()}')
-def KV_action (s):
-    print (f'KV {s.strip()}')
+def KV_action (_):
+    v = dstack.pop ()
+    k = dstack.pop ()
+    pptr = KvPtr (k, v)
+    dstack.push (pptr)
 def string_action (_):
     pass
 def strchar_action (s):
