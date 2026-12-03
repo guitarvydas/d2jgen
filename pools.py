@@ -4,11 +4,13 @@ import sys
 
 verbose = True
 
-@dataclass
 class Cell:
-    kind: str
-    value: PoolPtr | int | None
-    next: PoolPtr | None
+    def __init__ (self, str, item, next):
+        self.kind = str
+        self.value = item
+        self.next = next
+    def __repr__ (self):
+        return f'<{self.kind},{self.value},{self.next}>'
 
 class BasicPool:
     def __init__ (self):
