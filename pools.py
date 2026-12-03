@@ -10,7 +10,7 @@ class Cell:
         self.value = item
         self.next = next
     def __repr__ (self):
-        return f'<{self.kind},{self.value},{self.next}>'
+        return f'({self.kind} {self.value} {self.next})'
 
 class BasicPool:
     def __init__ (self):
@@ -80,7 +80,7 @@ class PoolPtr:
         name = type (self).__name__
         if "Ptr" in name:
             if verbose:
-                return f'{name.replace ("Ptr", "")}[{self.i}]({self.get ()})'
+                return f'{self.get ()}'
             else:
                 return f'{name.replace ("Ptr", "")}[{self.i}]'
         else:
@@ -102,9 +102,10 @@ class InternedStrPtr (PoolPtr):
         super ().__init__ (pool, pool.intern (strng))
 
 class ArrayPtr (PoolPtr):
-    def __init__ (self, kvOrObjectPtr):
+    def __init__ (self, itemPtr, next):
         pool = pools.arraypool
-        super ().__init__ (pool, pool.insert (kvOrObjectPtr))
+        c = Cell ("Object", itemPtr, next)
+        super ().__init__ (pool, pool.insert (c))
 
 class ObjectPtr (PoolPtr):
     def __init__ (self, itemPtr, next):

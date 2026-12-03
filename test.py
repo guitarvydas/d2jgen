@@ -10,13 +10,13 @@ with open("test.txt", "r", encoding="utf-8") as f:
     if ok:
         accept ("top")
         for pair in reversed (list (parse_get_actions ())):
-            print (pair.name)
             f = actions.lookup (pair.name)
             f (pair.text)
-            actions.debug_stack ()
+            if not pair.name == "strchar":
+                print (pair.name)
     else:
         fail ("top")
         print (f'fail')
     pbuffrepr (f"\nleftovers: ")
     
-    actions.actions_debug ()
+    actions.debug_stack ()

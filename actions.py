@@ -9,7 +9,15 @@ def Main_action (s):
     pass
 def Array_action (s):
     #print (f'Array {s.strip()}')
-    pass
+    rb = dstack.pop ()
+    item = dstack.pop ()
+    arrlist = ArrayPtr (item, None)
+    item = dstack.pop ()
+    while not item == "[":
+        a = ArrayPtr (item, arrlist)
+        arrlist = a
+        item = dstack.pop ()
+    dstack.push (arrlist)
 def Object_action (s):
     #print (f'Object {s.strip()}')
     rb = dstack.pop ()
@@ -31,9 +39,11 @@ def string_action (_):
 def strchar_action (s):
     pass
 def keystring_action (s):
+    print (s+' ', end='')
     pptr = KeyPtr (s)
     dstack.push (pptr)
 def valuestring_action (s):
+    print (s+' ', end='')
     pptr = StrPtr (s)
     dstack.push (pptr)
 def emptyString_action (_):
