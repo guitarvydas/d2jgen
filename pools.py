@@ -105,14 +105,9 @@ class ArrayPtr (PoolPtr):
         super ().__init__ (pool, pool.insert (kvOrObjectPtr))
 
 class ObjectPtr (PoolPtr):
-    def __init__ (self, itemPtr):
+    def __init__ (self, itemPtr, next):
         pool = pools.objectpool
-        super ().__init__ (pool, pool.insert (itemPtr))
-
-class ObjectItemPtr (PoolPtr):
-    def __init__ (self, kvPtr, next):
-        pool = pools.objectitempool
-        c = Cell ("ObjectItem", kvPtr, next)
+        c = Cell ("Object", itemPtr, next)
         super ().__init__ (pool, pool.insert (c))
 
 class KvPtr (PoolPtr):

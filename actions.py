@@ -14,14 +14,13 @@ def Object_action (s):
     #print (f'Object {s.strip()}')
     rb = dstack.pop ()
     kv = dstack.pop ()
-    oilist = ObjectItemPtr (kv, None)
+    objectlist = ObjectPtr (kv, None)
     item = dstack.pop ()
     while not item == "{":
-        oi = ObjectItemPtr (item, oilist)
-        oilist = oi
+        obj = ObjectPtr (item, objectlist)
+        objectlist = obj
         item = dstack.pop ()
-    objptr = ObjectPtr (oilist)
-    dstack.push (objptr)
+    dstack.push (objectlist)
 def KV_action (_):
     v = dstack.pop ()
     k = dstack.pop ()
