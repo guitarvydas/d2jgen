@@ -16,7 +16,7 @@ def Object_action (s):
     kv = dstack.pop ()
     oilist = ObjectItemPtr (kv, None)
     item = dstack.pop ()
-    while not item == "[":
+    while not item == "{":
         oi = ObjectItemPtr (item, oilist)
         oilist = oi
         item = dstack.pop ()
