@@ -109,10 +109,11 @@ class ObjectPtr (PoolPtr):
         pool = pools.objectpool
         super ().__init__ (pool, pool.insert (itemPtr))
 
-class ObjectitemPtr (PoolPtr):
-    def __init__ (self, kvPtr):
+class ObjectItemPtr (PoolPtr):
+    def __init__ (self, kvPtr, next):
         pool = pools.objectitempool
-        super ().__init__ (pool, pool.insert (kvPtr))
+        c = Cell ("ObjectItem", kvPtr, next)
+        super ().__init__ (pool, pool.insert (c))
 
 class KvPtr (PoolPtr):
     def __init__ (self, key, valPtrOrInt):

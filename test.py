@@ -9,9 +9,11 @@ with open("test.txt", "r", encoding="utf-8") as f:
     ok = Main ()
     if ok:
         accept ("top")
-        for pair in  parse_get_actions ():
+        for pair in reversed (list (parse_get_actions ())):
+            print (pair.name)
             f = actions.lookup (pair.name)
             f (pair.text)
+            actions.debug_stack ()
     else:
         fail ("top")
         print (f'fail')

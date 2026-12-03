@@ -5,11 +5,23 @@ dstack = Stack ()
 def top_action (s):
     pass
 def Main_action (s):
-    print (f'Main {s.strip()}')
+    #print (f'Main {s.strip()}')
+    pass
 def Array_action (s):
-    print (f'Array {s.strip()}')
+    #print (f'Array {s.strip()}')
+    pass
 def Object_action (s):
-    print (f'Object {s.strip()}')
+    #print (f'Object {s.strip()}')
+    rb = dstack.pop ()
+    kv = dstack.pop ()
+    oilist = ObjectItemPtr (kv, None)
+    item = dstack.pop ()
+    while not item == "[":
+        oi = ObjectItemPtr (item, oilist)
+        oilist = oi
+        item = dstack.pop ()
+    objptr = ObjectPtr (oilist)
+    dstack.push (objptr)
 def KV_action (_):
     v = dstack.pop ()
     k = dstack.pop ()
@@ -52,4 +64,7 @@ def actions_debug ():
     print ()
     pools.debug ()
     print ()
+    print (list (dstack))
+
+def debug_stack ():
     print (list (dstack))
